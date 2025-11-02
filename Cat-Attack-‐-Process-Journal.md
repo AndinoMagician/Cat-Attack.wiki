@@ -9,6 +9,55 @@ My first idea for this project was something along the same lines, an AR style g
 
 Next, I brainstormed a simpler use of the camera, something that still interacted with the real world but didn't rely on full AR tracking. I thought about letting the player "blast" virtual objects at real people or objects detected by the camera. That felt much more achievable within the time limit. Then I had to decide what to launch. I wanted it to be funny an light hearted, but also not overly cute like flowers or hearts. That's when I landed on the idea of launching cats. The player would fire cartoon cats at people in the camera view, and if a cat landed on a personm they'd score points. 
 
-Technically, accessing the camera is fairly straightforward, but detecting people accurately is a much bigger challenge. I'm not sure how precise it will be on a mobile browser, but it's something I'm keel to test. 
+Technically, accessing the camera is fairly straightforward, but detecting people accurately is a much bigger challenge. I'm not sure how precise it will be on a mobile browser, but it's something I'm keen to test. 
 
+
+I’ve now committed to the cat launching idea and begun coding the game. To keep things organised, I’m separating the HTML, JavaScript, and CSS files, which makes debugging much easier. I’ve been mixing my own code with some AI-assisted snippets whenever I get stuck or need to clarify a concept.
+
+The game is hosted on GitHub Pages. When you open it on your phone, it asks for camera access and displays a button that lets you throw a cat. The cat is currently just represented by a simple square placeholder. Initially, the site defaulted to using the front facing camera and didn’t allow switching. I added a toggle button to swap between front and rear cameras, but after testing, I realized there was no need for the front one, so it now defaults to the rear camera.
+
+For person detection, I’m using TensorFlow, which can identify people in real time using the live camera feed. It works reasonably well, though it’s not perfect, the accuracy can be inconsistent, possibly because the model updates continuously as the video feed changes. I plan to explore alternative detection libraries to see if any offer smoother or faster results.
+
+For the pitch presentation, I’ve used AI-generated art to visualize the concept. Ideally, I’d like to draw and animate the cat myself once the website’s functionality is stable. At the moment, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target. If they miss the target, they get no points. I expect the gameplay and scoring system to evolve as I keep iterating on the mechanics and visuals.
+
+async function detectLoop() {
+  if (!gameRunning || detectionLoopRunning) return;
+  detectionLoopRunning = true;
+
+  overlay.width = video.videoWidth;
+  overlay.height = video.videoHeight;
+
+  const poses = await detector.estimatePoses(video);
+
+  ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+  if (poses.length > 0) {
+    // Sort by pose score to pick the most confident one
+    poses.sort((a, b) => (b.score || 0) - (a.score || 0));
+    const bestPose = poses[0];
+    const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
+
+    if (keypoints.length > 0) {
+      const centerX = keypoints.reduce((a, b) => a + b.x, 0) / keypoints.length;
+      const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
+
+      // Draw detection box
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(centerX - 50, centerY - 50, 100, 100);
+
+      // Shoot only if enough time has passed
+      const now = Date.now();
+      if (now - lastShotTime > cooldown) {
+        shootCat(centerX, centerY);
+        lastShotTime = now;
+      }
+    }
+  }
+
+  updateProjectiles();
+
+  detectionLoopRunning = false;
+  if (gameRunning) requestAnimationFrame(detectLoop);
+}
 
