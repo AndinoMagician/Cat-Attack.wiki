@@ -37,4 +37,27 @@ I still have the square to represent the cat flying. I have just finished the dr
 
 Here is where everything got a bit messy. I decided firstly to add a countdown to the button, something nice and easy. Then once I made the button my detection did not work at all. This could be a runtime issue as I was not enabling the detection till after the countdown. So I tried to enable it on start up, have the camera detect people as soon as you open the game, even if you had not hit the start button. The idea would have it always running, then when the game starts you would get scored. I changed oder in my scripts, I changed the detection methods, is it an issue with the video feed. Me and AI tried everything to get it to work, but had no success. I went back to the original detection method as I knew this worked and I can try again another day. I always wonder if it is worth putting in extra features. I am almost certain that as soon as I put a countdown on my button, everything else began to break. 
 
+So it's working again. The button works, countdown plays, starts the game the detection is working, but not great. I tried again. My old method with the keypoints: 
+
+const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
+
+if (keypoints.length > 0) {
+  const centerX = keypoints.reduce((a, b) => a + b.x, 0) / keypoints.length;
+  const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
+
+Now with the new method and it should detect upper body parts to give more accuracy. This is some of the code: 
+
+const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
+const upperBodyNames = ["nose", "left_eye", "right_eye", "left_shoulder", "right_shoulder"];
+const upperBody = keypoints.filter(k => upperBodyNames.includes(k.name));
+
+if (upperBody.length > 0) {
+  const centerX = upperBody.reduce((a, b) => a + b.x, 0) / upperBody.length;
+  const centerY = upperBody.reduce((a, b) => a + b.y, 0) / upperBody.length;  
+
+But as soon as I try yo make it more accurate, it breaks and I get nothing. Tried multiple different ways but nothing. So once again I go back to the old method that still works. 
+
+I still need to fix the end game, add sound effects and make the cat bigger.
+
+I added a reset button that pops up at the end of the game so you can play again. I also have the final score sitting under the reset button, and I can not figure out why is was under, I keep trying to move it so it sits higher on the screen with no luck. I figured out that both my reset button and end score are sitting on the overlay of the camera feed. As soon as I moved the final score to the hud all was fixed and happy days. 
 
