@@ -20,34 +20,3 @@ For person detection, I’m using TensorFlow, which can identify people in real 
 
 For the pitch presentation, I’ve used AI-generated art to visualize the concept. Ideally, I’d like to draw and animate the cat myself once the website’s functionality is stable. At the moment, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target. If they miss the target, they get no points. I expect the gameplay and scoring system to evolve as I keep iterating on the mechanics and visuals.
 
-
-  if (poses.length > 0) {
-    // Sort by pose score to pick the most confident one
-    poses.sort((a, b) => (b.score || 0) - (a.score || 0));
-    const bestPose = poses[0];
-    const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
-
-    if (keypoints.length > 0) {
-      const centerX = keypoints.reduce((a, b) => a + b.x, 0) / keypoints.length;
-      const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
-
-      // Draw detection box
-      ctx.strokeStyle = "red";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(centerX - 50, centerY - 50, 100, 100);
-
-      // Shoot only if enough time has passed
-      const now = Date.now();
-      if (now - lastShotTime > cooldown) {
-        shootCat(centerX, centerY);
-        lastShotTime = now;
-      }
-    }
-  }
-
-  updateProjectiles();
-
-  detectionLoopRunning = false;
-  if (gameRunning) requestAnimationFrame(detectLoop);
-}
-
