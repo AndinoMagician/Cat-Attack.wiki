@@ -1,6 +1,6 @@
 # Welcome to the Cat-Attack wiki!
 
-## # Concept Development
+## Concept Development
 
 Right from the start, I knew I wanted to make use of the phone’s camera to create a small, responsive game that felt interactive and playful. Augmented Reality (AR) was the first idea that came to mind. AR blends the real world with digital elements by using the phone’s camera to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer-generated items that appear as if they exist in the real world.
 
@@ -26,7 +26,7 @@ For person detection, I used TensorFlow, which identifies people in real time us
 
 For my pitch presentation, I used AI-generated art to visualise the concept. Ideally, I’d like to draw and animate the cat myself once the game’s functionality is more stable. At this stage, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target.
 
-Iteration and Responsiveness
+## Iteration and Responsiveness
 
 While the game worked, it initially felt more interactive than responsive. I wanted the system itself to react more dynamically to the player’s environment. In my next iteration, I introduced a timer—30 seconds per game—and changed the mechanics so that cats automatically fired at detected people. The goal was to hit as many people as possible within the time limit.
 
@@ -40,7 +40,7 @@ Could I introduce a cooldown so the game feels more balanced?
 
 I implemented the timer and end screen, but the game didn’t initially reset properly—you had to refresh the page to play again. Later, I added a reset button to restart the session.
 
-Debugging and Testing
+## Debugging and Testing
 
 I tested different detection models, switching from MoveNet to BlazePose, which is supposed to be more stable and accurate. However, there was little improvement. I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load.
 
@@ -63,11 +63,11 @@ const upperBody = keypoints.filter(k => upperBodyNames.includes(k.name));
 
 Despite multiple attempts, this version never worked consistently, so I reverted once again.
 
-Final Adjustments
+## Final Adjustments
 
 I added sound effects, a proper reset button, and replaced the placeholder square with my illustrated cat graphic. Initially, the final score appeared underneath the reset button and wasn’t visible. I discovered that both elements were positioned on the camera overlay layer. Once I moved the final score to the main HUD layer, everything aligned correctly.
 
-Reflection
+## Reflection
 
 The final product functions and demonstrates the concept of a responsive technology project. The game detects people through the camera feed and reacts by launching virtual cats at them. Players can start a game, interact through motion in front of the camera, and receive feedback via the scoring system and sound.
 
