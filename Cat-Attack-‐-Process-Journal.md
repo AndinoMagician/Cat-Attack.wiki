@@ -20,3 +20,21 @@ For person detection, I’m using TensorFlow, which can identify people in real 
 
 For the pitch presentation, I’ve used AI-generated art to visualize the concept. Ideally, I’d like to draw and animate the cat myself once the website’s functionality is stable. At the moment, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target. If they miss the target, they get no points. I expect the gameplay and scoring system to evolve as I keep iterating on the mechanics and visuals.
 
+While the game is very limited, it is more interactive than responsive. So I am going to try a new approach. At present the game detects the person, once the person has the detection on them you fire a cat at them. If the cat hits, you score points. The game isn't really that fun and as I mentioned it felt more interactive than responsice. So my next iteration will have a timer for the game, maybe 30 seconds. The cat fires automatically at the detected person. It hits them and you score points. The aim is to hit as main people as possible within the time frame. There are a few issues I know I will face with this new iteration: how quick the cats fire? Do they keep firing at the same person? Can I make it so the same person can only be hit once? And will I use a cooldown method? 
+
+Things to make/change
+Timer - keep it around 30 seconds
+Detection - My detection is a little off, see what else is available. 
+Keep it only firing one cat at a time or only hit the same person once.
+
+It's late at night so I can't really test the detection. I have a timer that countdowns from 30 then it shows your final score. Next issue the game doesn't reset. The only way you reset is to refresh the page. 
+
+Just tested the detection and there's no real improvement. I change the detection from MoveNet to BlazePose as this is meant to be more stable and accurate, but I am not getting anything better. I'll keep experimenting with this. To fix the timer starting as you open the game I have added a simple start button. You press go and the timer starts. Once this has a little polish on it, it will be a lot better. 
+
+I still have the square to represent the cat flying. I have just finished the drawing and will implement it soon.
+
+<img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/9dde8da6-dcb5-4a27-84a3-f62935e1fe65" />
+
+
+
+
