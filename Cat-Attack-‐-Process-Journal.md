@@ -35,6 +35,39 @@ I still have the square to represent the cat flying. I have just finished the dr
 
 <img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/9dde8da6-dcb5-4a27-84a3-f62935e1fe65" />
 
+async function detectLoop() {
+  if (!gameRunning || detectionLoopRunning) return;
+  detectionLoopRunning = true;
 
+  overlay.width = video.videoWidth;
+  overlay.height = video.videoHeight;
+
+  const poses = await detector.estimatePoses(video);
+
+  ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+  if (poses.length > 0) {
+    // Sort by pose score to pick the most confident one
+    poses.sort((a, b) => (b.score || 0) - (a.score || 0));
+    const bestPose = poses[0];
+    const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
+
+    if (keypoints.length > 0) {
+      const centerX = keypoints.reduce((a, b) => a + b.x, 0) / keypoints.length;
+      const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
+
+      // Draw detection box
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(centerX - 50, centerY - 50, 100, 100);
+
+      // Shoot only if enough time has passed
+      const now = Date.now();
+      if (now - lastShotTime > cooldown) {
+        shootCat(centerX, centerY);
+        lastShotTime = now;
+      }
+    }
+  }
 
 
