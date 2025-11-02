@@ -35,17 +35,6 @@ I still have the square to represent the cat flying. I have just finished the dr
 
 <img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/9dde8da6-dcb5-4a27-84a3-f62935e1fe65" />
 
-async function detectLoop() {
-  if (!gameRunning || detectionLoopRunning) return;
-  detectionLoopRunning = true;
-
-  overlay.width = video.videoWidth;
-  overlay.height = video.videoHeight;
-
-  const poses = await detector.estimatePoses(video);
-
-  ctx.clearRect(0, 0, overlay.width, overlay.height);
-
   if (poses.length > 0) {
     // Sort by pose score to pick the most confident one
     poses.sort((a, b) => (b.score || 0) - (a.score || 0));
