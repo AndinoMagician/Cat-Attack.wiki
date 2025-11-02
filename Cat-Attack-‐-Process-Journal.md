@@ -1,63 +1,74 @@
 Welcome to the Cat-Attack wiki!
 
-Right from the start, I knew I wanted to make use of the phone's camera and create a small, responsive game that felt interactive and playful. Augmented Reality (AR) was the first idea that came to mind. AR blends the real world with digital elements by using the phone's camrea to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer-generated items that appear as if they exist in the real world. 
-Several popular games already use AR in creative ways. Pokemon Go, for example, combines AR, GPS and real world exploration. When players open the app, the camera feed becomes the backdrop, and digital Pokemon are placed within that space. Players can then "throw" Poke balls at them to try catch them. 
+Concept Development
 
-Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While those games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The Camera monitors your movements, and you interact with on-screen elements by physically moving in front of the camera. This approach is like the old XBox kinect system, which tracked full body motion for gameplay. 
+Right from the start, I knew I wanted to make use of the phone’s camera to create a small, responsive game that felt interactive and playful. Augmented Reality (AR) was the first idea that came to mind. AR blends the real world with digital elements by using the phone’s camera to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer-generated items that appear as if they exist in the real world.
 
-My first idea for this project was something along the same lines, an AR style game that would place a small race car on a surface, like a desk or the ground, that the player could control using touch inputs. It sounded fun and visually intersting, but also quite complex to implement within the timeframe. I wasn't confident it would run smoothly through GitHub pages since AR often performs best in dedicated app. 
+Several popular games already use AR in creative ways. Pokémon Go, for example, combines AR, GPS, and real-world exploration. When players open the app, the camera feed becomes the backdrop, and digital Pokémon are placed within that space. Players can then “throw” Poké Balls at them to try and catch them.
 
-Next, I brainstormed a simpler use of the camera, something that still interacted with the real world but didn't rely on full AR tracking. I thought about letting the player "blast" virtual objects at real people or objects detected by the camera. That felt much more achievable within the time limit. Then I had to decide what to launch. I wanted it to be funny an light hearted, but also not overly cute like flowers or hearts. That's when I landed on the idea of launching cats. The player would fire cartoon cats at people in the camera view, and if a cat landed on a personm they'd score points. 
+Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While those games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The camera monitors the player’s movements, allowing them to interact with on-screen elements by physically moving in front of it. This approach is reminiscent of the old Xbox Kinect system, which tracked full-body motion for gameplay.
 
-Technically, accessing the camera is fairly straightforward, but detecting people accurately is a much bigger challenge. I'm not sure how precise it will be on a mobile browser, but it's something I'm keen to test. 
+Early Ideas and Refinement
 
+My first idea for this project was something along similar lines—an AR-style game that would place a small race car on a surface, like a desk or the ground, that the player could control using touch inputs. It sounded fun and visually interesting, but also quite complex to implement within the available timeframe. I wasn’t confident it would run smoothly through GitHub Pages, since AR typically performs best in a dedicated app environment.
 
-I’ve now committed to the cat launching idea and begun coding the game. To keep things organised, I’m separating the HTML, JavaScript, and CSS files, which makes debugging much easier. I’ve been mixing my own code with some AI-assisted snippets whenever I get stuck or need to clarify a concept.
+Next, I brainstormed a simpler use of the camera—something that still interacted with the real world but didn’t rely on full AR tracking. I thought about letting the player “blast” virtual objects at real people or items detected by the camera. That felt much more achievable within the time limit. I wanted it to be funny and light-hearted, but not overly cute like flowers or hearts. That’s when I landed on the idea of launching cats. The player would fire cartoon cats at people in the camera view, and if a cat landed on a detected person, they’d score points.
 
-The game is hosted on GitHub Pages. When you open it on your phone, it asks for camera access and displays a button that lets you throw a cat. The cat is currently just represented by a simple square placeholder. Initially, the site defaulted to using the front facing camera and didn’t allow switching. I added a toggle button to swap between front and rear cameras, but after testing, I realized there was no need for the front one, so it now defaults to the rear camera.
+Technical Development
 
-For person detection, I’m using TensorFlow, which can identify people in real time using the live camera feed. It works reasonably well, though it’s not perfect, the accuracy can be inconsistent, possibly because the model updates continuously as the video feed changes. I plan to explore alternative detection libraries to see if any offer smoother or faster results.
+Technically, accessing the camera is fairly straightforward, but detecting people accurately is a much bigger challenge. I wasn’t sure how precise it would be on a mobile browser, but I was keen to test it.
 
-For the pitch presentation, I’ve used AI-generated art to visualize the concept. Ideally, I’d like to draw and animate the cat myself once the website’s functionality is stable. At the moment, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target. If they miss the target, they get no points. I expect the gameplay and scoring system to evolve as I keep iterating on the mechanics and visuals.
+I committed to the “cat-launching” concept and began coding the game. To stay organised, I separated the HTML, JavaScript, and CSS files, which made debugging much easier. I’ve been mixing my own code with AI-assisted snippets whenever I get stuck or need clarification on a concept.
 
-While the game is very limited, it is more interactive than responsive. So I am going to try a new approach. At present the game detects the person, once the person has the detection on them you fire a cat at them. If the cat hits, you score points. The game isn't really that fun and as I mentioned it felt more interactive than responsice. So my next iteration will have a timer for the game, maybe 30 seconds. The cat fires automatically at the detected person. It hits them and you score points. The aim is to hit as main people as possible within the time frame. There are a few issues I know I will face with this new iteration: how quick the cats fire? Do they keep firing at the same person? Can I make it so the same person can only be hit once? And will I use a cooldown method? 
+The game is hosted on GitHub Pages. When opened on a phone, it requests camera access and displays a button that lets you throw a cat. The cat initially appeared as a simple square placeholder. The site originally defaulted to the front-facing camera, but after testing, I added a toggle button to switch between front and rear cameras. Eventually, I removed the toggle altogether and kept the rear camera as the default.
 
-Things to make/change
-Timer - keep it around 30 seconds
-Detection - My detection is a little off, see what else is available. 
-Keep it only firing one cat at a time or only hit the same person once.
+For person detection, I used TensorFlow, which identifies people in real time using the live camera feed. It works reasonably well, though not perfectly—the accuracy can be inconsistent, possibly because the model updates continuously as the video feed changes. I plan to explore alternative detection libraries to see if any offer smoother or faster results.
 
-It's late at night so I can't really test the detection. I have a timer that countdowns from 30 then it shows your final score. Next issue the game doesn't reset. The only way you reset is to refresh the page. 
+For my pitch presentation, I used AI-generated art to visualise the concept. Ideally, I’d like to draw and animate the cat myself once the game’s functionality is more stable. At this stage, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target.
 
-Just tested the detection and there's no real improvement. I change the detection from MoveNet to BlazePose as this is meant to be more stable and accurate, but I am not getting anything better. I'll keep experimenting with this. To fix the timer starting as you open the game I have added a simple start button. You press go and the timer starts. Once this has a little polish on it, it will be a lot better. 
+Iteration and Responsiveness
 
-I still have the square to represent the cat flying. I have just finished the drawing and will implement it soon.
+While the game worked, it initially felt more interactive than responsive. I wanted the system itself to react more dynamically to the player’s environment. In my next iteration, I introduced a timer—30 seconds per game—and changed the mechanics so that cats automatically fired at detected people. The goal was to hit as many people as possible within the time limit.
 
-<img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/9dde8da6-dcb5-4a27-84a3-f62935e1fe65" />
+This change raised several design questions:
 
-Here is where everything got a bit messy. I decided firstly to add a countdown to the button, something nice and easy. Then once I made the button my detection did not work at all. This could be a runtime issue as I was not enabling the detection till after the countdown. So I tried to enable it on start up, have the camera detect people as soon as you open the game, even if you had not hit the start button. The idea would have it always running, then when the game starts you would get scored. I changed oder in my scripts, I changed the detection methods, is it an issue with the video feed. Me and AI tried everything to get it to work, but had no success. I went back to the original detection method as I knew this worked and I can try again another day. I always wonder if it is worth putting in extra features. I am almost certain that as soon as I put a countdown on my button, everything else began to break. 
+How fast should the cats fire?
 
-So it's working again. The button works, countdown plays, starts the game the detection is working, but not great. I tried again. My old method with the keypoints: 
+Should the same person be hit multiple times?
+
+Could I introduce a cooldown so the game feels more balanced?
+
+I implemented the timer and end screen, but the game didn’t initially reset properly—you had to refresh the page to play again. Later, I added a reset button to restart the session.
+
+Debugging and Testing
+
+I tested different detection models, switching from MoveNet to BlazePose, which is supposed to be more stable and accurate. However, there was little improvement. I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load.
+
+At one point, I tried to add a countdown before the game began. This simple addition broke the detection entirely—it stopped recognising people until I reverted to an earlier script. After experimenting with the order of functions, video feed handling, and initialisation timing, I returned to my original detection method.
+
+Here’s an example of the working code using keypoints:
 
 const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
-
 if (keypoints.length > 0) {
   const centerX = keypoints.reduce((a, b) => a + b.x, 0) / keypoints.length;
   const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
+}
 
-Now with the new method and it should detect upper body parts to give more accuracy. This is some of the code: 
 
-const keypoints = bestPose.keypoints.filter(k => k.score > 0.5);
+When I tried to refine it further by isolating only upper-body points for better accuracy, the detection broke again:
+
 const upperBodyNames = ["nose", "left_eye", "right_eye", "left_shoulder", "right_shoulder"];
 const upperBody = keypoints.filter(k => upperBodyNames.includes(k.name));
 
-if (upperBody.length > 0) {
-  const centerX = upperBody.reduce((a, b) => a + b.x, 0) / upperBody.length;
-  const centerY = upperBody.reduce((a, b) => a + b.y, 0) / upperBody.length;  
 
-But as soon as I try yo make it more accurate, it breaks and I get nothing. Tried multiple different ways but nothing. So once again I go back to the old method that still works. 
+Despite multiple attempts, this version never worked consistently, so I reverted once again.
 
-I still need to fix the end game, add sound effects and make the cat bigger.
+Final Adjustments
 
-I added a reset button that pops up at the end of the game so you can play again. I also have the final score sitting under the reset button, and I can not figure out why is was under, I keep trying to move it so it sits higher on the screen with no luck. I figured out that both my reset button and end score are sitting on the overlay of the camera feed. As soon as I moved the final score to the hud all was fixed and happy days. 
+I added sound effects, a proper reset button, and replaced the placeholder square with my illustrated cat graphic. Initially, the final score appeared underneath the reset button and wasn’t visible. I discovered that both elements were positioned on the camera overlay layer. Once I moved the final score to the main HUD layer, everything aligned correctly.
 
+Reflection
+
+The final product functions and demonstrates the concept of a responsive technology project. The game detects people through the camera feed and reacts by launching virtual cats at them. Players can start a game, interact through motion in front of the camera, and receive feedback via the scoring system and sound.
+
+While the detection isn’t as precise as I’d like, the prototype successfully showcases the idea of a camera-based, environment-aware interactive experience. With tighter detection and smoother performance, the concept could evolve into a more polished and engaging mobile experience.
