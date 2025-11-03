@@ -88,8 +88,7 @@ Despite multiple attempts, this version never worked consistently, so I reverted
 
 I added sound effects, a proper reset button, and replaced the placeholder square with my illustrated cat graphic. Initially, the final score appeared underneath the reset button and wasn’t visible. I discovered that both elements were positioned on the camera overlay layer. Once I moved the final score to the main HUD layer, everything displayed correctly.
 
-<img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/96ed521b-53c8-4f0d-b5d7-5d111dac5478" />
-
+<img width="300" height="600" alt="Cat" src="https://github.com/user-attachments/assets/f814a853-0b28-4ce0-8e3a-2b5fa2ec3e03" />
 
 ## Reflection
 
