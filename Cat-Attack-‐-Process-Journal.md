@@ -1,10 +1,13 @@
 # Welcome to the Cat-Attack wiki!
 
+<img width="797" height="449" alt="CatAttackMainImage" src="https://github.com/user-attachments/assets/bc905736-1682-43ae-a203-caa4d4657b5c" />
+
 ## Concept Development
 
 From the outset, I knew I wanted to create a small, responsive game that made use of the phone’s camera to feel interactive and playful. Augmented Reality (AR) was the first concept that came to mind. AR blends the real world with digital elements by using the phone’s camera to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer-generated items as if they exist in the real world.
 
 Several popular games already use AR in creative ways. Pokémon Go, for example, combines AR, GPS, and real-world exploration. When players open the app, the camera feed becomes the backdrop, and digital Pokémon appear within that space. Players can then “throw” Poké Balls at them to try and catch them.
+
 
 Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While these games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The camera monitors the player’s movements, allowing them to interact with on-screen elements by physically moving in front of it. This approach is reminiscent of the Xbox Kinect system, which tracked full-body motion for gameplay.
 
