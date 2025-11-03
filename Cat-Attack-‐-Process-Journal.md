@@ -85,6 +85,9 @@ Despite multiple attempts, this version never worked consistently, so I reverted
 
 I added sound effects, a proper reset button, and replaced the placeholder square with my illustrated cat graphic. Initially, the final score appeared underneath the reset button and wasn’t visible. I discovered that both elements were positioned on the camera overlay layer. Once I moved the final score to the main HUD layer, everything displayed correctly.
 
+<img width="600" height="1200" alt="Cat" src="https://github.com/user-attachments/assets/96ed521b-53c8-4f0d-b5d7-5d111dac5478" />
+
+
 ## Reflection
 
 The final product functions and successfully demonstrates the concept of a responsive technology project. The game detects people through the camera feed and reacts by launching virtual cats at them. Players can start a game, interact by moving in front of the camera, and receive feedback through the scoring system and sound effects.
