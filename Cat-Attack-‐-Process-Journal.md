@@ -4,23 +4,23 @@
 
 ## Concept Development
 
-From the outset, I knew I wanted to create a small, responsive game that made use of the phone’s camera to feel interactive and playful. Augmented Reality (AR) was the first concept that came to mind. AR blends the real world with digital elements by using the phone’s camera to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer-generated items as if they exist in the real world.
+From the outset, I knew I wanted to create a small, responsive game that made use of the phone’s camera to feel interactive and playful. Augmented Reality (AR) was the first concept that came to mind. AR blends the real world with digital elements by using the phone’s camera to overlay virtual objects onto what the camera sees. Essentially, it allows players to see and interact with computer generated items as if they exist in the real world.
 
 Several popular games already use AR in creative ways. Pokémon Go, for example, combines AR, GPS, and real-world exploration. When players open the app, the camera feed becomes the backdrop, and digital Pokémon appear within that space. Players can then “throw” Poké Balls at them to try and catch them.
 
 ![Pokemon](https://github.com/user-attachments/assets/a88e3220-cf61-4203-a5ca-f52b8c0ccc7c)
 
-Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While these games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The camera monitors the player’s movements, allowing them to interact with on-screen elements by physically moving in front of it. This approach is reminiscent of the Xbox Kinect system, which tracked full-body motion for gameplay.
+Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While these games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The camera monitors the player’s movements, allowing them to interact with on screen elements by physically moving in front of it. This approach is reminiscent of the Xbox Kinect system, which tracked full body motion for gameplay.
 
 ## Early Ideas
 
-My first idea for this project was an AR-style game that would place a small race car on a surface—like a desk or the ground—that the player could control using touch inputs. It sounded fun and visually interesting, but also quite complex to implement within the available timeframe. I wasn’t confident it would run smoothly through GitHub Pages, since AR typically performs best in a dedicated app environment.
+My first idea for this project was an AR style game that would place a small race car on a surface, like a desk or the ground, that the player could control using touch inputs. It sounded fun and visually interesting, but also quite complex to implement within the available timeframe. I wasn’t confident it would run smoothly through GitHub Pages, since AR typically performs best in a dedicated app environment.
 
-Next, I brainstormed a simpler use of the camera—something that still interacted with the real world but didn’t rely on full AR tracking. I thought about letting the player “blast” virtual objects at real people or items detected by the camera. That felt much more achievable within the time limit. I wanted it to be funny and light-hearted, but not overly cute like flowers or hearts. That’s when I landed on the idea of launching cats. The player would fire cartoon cats at people in the camera view, and if a cat landed on a detected person, they’d score points.
+Next, I brainstormed a simpler use of the camera, something that still interacted with the real world but didn’t rely on full AR tracking. I thought about letting the player “blast” virtual objects at real people or items detected by the camera. That felt much more achievable within the time limit. I wanted it to be funny and light hearted, but not overly cute like flowers or hearts. That’s when I landed on the idea of launching cats. The player would fire cartoon cats at people in the camera view, and if a cat landed on a detected person, they’d score points.
 
 ## Technical Development
 
-Technically, accessing the camera is fairly straightforward, but detecting people accurately presented a bigger challenge. I wasn’t sure how precise it would be in a mobile browser, but I was keen to test it.
+Technically, accessing the camera is fairly straightforward, but detecting people accurately might be a bigger challenge. I wasn’t sure how precise it would be in a mobile browser, but I was keen to test it.
 
 I committed to the “Cat Attack” concept and began coding the game. To stay organised, I separated the HTML, JavaScript, and CSS files, which made debugging much easier. I’ve been combining my own code with AI-assisted snippets whenever I get stuck or need clarification on a concept.
 
@@ -33,6 +33,9 @@ For person detection, I used TensorFlow, which identifies people in real time us
 
 
 For my pitch presentation, I used AI-generated art to visualise the concept. Ideally, I’d like to draw and animate the cat myself once the game’s functionality is more stable. At this stage, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target.
+
+<img width="151" height="208" alt="CatLaunch" src="https://github.com/user-attachments/assets/fe8e2657-3e0e-4df2-9f0e-432fb98b3ccf" />
+
 
 ## Tracking, Gameplay Logic, and Responsiveness
 
