@@ -41,7 +41,7 @@ For my pitch presentation, I used AI-generated art to visualise the concept. Ide
 
 The game is responsive in that it processes live image data from the phone’s camera to detect people in real time. This detection forms the foundation of the gameplay: cats are “thrown” toward the detected human shapes. At present, the tracking works by identifying the keypoints of the most visible person in the camera feed. The person’s detected position becomes the target coordinate for where the cat is launched. This functions a bit like an old Star Wars or Battlestar Galactica targeting system, where the player lines up their aim and fires when a target is in the centre of the screen.
 
-Originally, the throwing was fully manual—the player tapped a button when a person was detected in the camera view. Players had a set number of cats to throw, and the game would calculate a final score once all cats had been used. Overall, the experience felt a bit flat. To make it feel more responsive, I decided to shift to an automatic system where the game continuously detects people and fires cats at regular intervals.
+Originally, the throwing was fully manual, the player tapped a button when a person was detected in the camera view. Players had a set number of cats to throw, and the game would calculate a final score once all cats had been used. Overall, the experience felt a bit flat. To make it feel more responsive, I decided to shift to an automatic system where the game continuously detects people and fires cats at regular intervals.
 
 ## Iteration and Debugging
 
@@ -96,6 +96,6 @@ The final product functions and successfully demonstrates the concept of a respo
 
 The technical side turned out to be more complex than expected, especially balancing detection performance with engaging gameplay. The choice to use TensorFlow.js and MoveNet enabled real-time, on-device processing without a server connection, keeping latency low and responsiveness high. However, this also introduced limitations in detection reliability.
 
-In terms of design, the project is responsive—the player doesn’t directly control the camera, but the system itself responds dynamically to live environmental input. The final version succeeds as a responsive technology prototype, one that interprets live visual data and reacts playfully to the real world.
+In terms of design, the project is responsive, the player doesn’t directly control the camera, but the system itself responds dynamically to live environmental input. The final version succeeds as a responsive technology prototype, one that interprets live visual data and reacts playfully to the real world.
 
 In a future version, I’d like to improve detection accuracy, refine responsiveness, and experiment with more dynamic cat behaviour to enhance replayability and challenge. Even with its limitations, this project successfully showcases a working prototype of a context-aware, camera-based system that blends humour, interaction, and real-time technology.
