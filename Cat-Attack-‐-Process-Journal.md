@@ -24,7 +24,8 @@ The game is hosted on GitHub Pages. When opened on a phone, it requests camera a
 
 For person detection, I used TensorFlow, which identifies people in real time using the live camera feed. It works reasonably well, though not perfectly, the accuracy can be inconsistent, possibly because the model updates continuously as the video feed changes. I plan to explore alternative detection libraries to see if any offer smoother or faster results.
 
-![Uploading CatAttackShoot.png…]()
+<img width="464" height="1002" alt="CatAttackShoot" src="https://github.com/user-attachments/assets/ac830518-794d-4010-8b00-4097bb9ad549" />
+
 <img width="464" height="1002" alt="CatAttackHit" src="https://github.com/user-attachments/assets/fbcd60be-8370-42c6-b842-297d938acae3" />
 
 
