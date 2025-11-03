@@ -24,6 +24,10 @@ The game is hosted on GitHub Pages. When opened on a phone, it requests camera a
 
 For person detection, I used TensorFlow, which identifies people in real time using the live camera feed. It works reasonably well, though not perfectly, the accuracy can be inconsistent, possibly because the model updates continuously as the video feed changes. I plan to explore alternative detection libraries to see if any offer smoother or faster results.
 
+![Uploading CatAttackShoot.png…]()
+<img width="464" height="1002" alt="CatAttackHit" src="https://github.com/user-attachments/assets/fbcd60be-8370-42c6-b842-297d938acae3" />
+
+
 For my pitch presentation, I used AI generated art to visualise the concept. Ideally, I’d like to draw and animate the cat myself once the game’s functionality is more stable. At this stage, the game gives players nine cats to throw, and they earn points whenever a cat hits a detected target.
 
 ## Tracking, Gameplay Logic, and Responsiveness
@@ -69,7 +73,7 @@ Despite multiple attempts, this version never worked consistently, so I reverted
 
 I added sound effects, a proper reset button, and replaced the placeholder square with my illustrated cat graphic. Initially, the final score appeared underneath the reset button and wasn’t visible. I discovered that both elements were positioned on the camera overlay layer. Once I moved the final score to the main HUD layer, everything aligned correctly.
 
-Reflection
+## Reflection
 
 The final product functions and demonstrates the concept of a responsive technology project. The game detects people through the camera feed and reacts by launching virtual cats at them. Players can start a game, interact through movement in front of the camera, and receive feedback via the scoring system and sound.
 
