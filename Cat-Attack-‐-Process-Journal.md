@@ -16,7 +16,7 @@ Next, I brainstormed a simpler use of the camera, something that still interacte
 
 ## Technical Development
 
-Technically, accessing the camera is fairly straightforward, but detecting people accurately is a much bigger challenge. I wasn’t sure how precise it would be on a mobile browser, but I was keen to test it.
+Technically, accessing the camera is fairly straightforward, but detecting people accurately might be a bigger challenge. I wasn’t sure how precise it would be on a mobile browser, but I was keen to test it.
 
 I committed to the “cat attack” concept and began coding the game. To stay organised, I separated the HTML, JavaScript, and CSS files, which made debugging much easier. I’ve been mixing my own code with AI assisted snippets whenever I get stuck or need clarification on a concept.
 
@@ -28,15 +28,9 @@ For my pitch presentation, I used AI generated art to visualise the concept. Ide
 
 ## Tracking, Gameplay Logic, and Responsiveness
 
-The game is responsive in that it processes live image data from the phone’s camera to detect people in real time. The detection forms the foundation of the gameplay, cats are “thrown” toward the detected human shapes. At present, the tracking works by identifying the keypoints of the most visible person in the camera feed. The person’s detected position (roughly the centre of their bounding box) becomes the target coordinate for where the cat is launched. This functions a bit like an old Star Wars or Battlestar Galactica targeting system, where the player lines up their aim and fires when a target is in the centre of the screen.
+The game is responsive in that it processes live image data from the phone’s camera to detect people in real time. The detection forms the foundation of the gameplay, cats are “thrown” toward the detected human shapes. At present, the tracking works by identifying the keypoints of the most visible person in the camera feed. The person’s detected position becomes the target coordinate for where the cat is launched. This functions a bit like an old Star Wars or Battlestar Galactica targeting system, where the player lines up their aim and fires when a target is in the centre of the screen.
 
-Originally, the throwing was fully manual, the player taps a button when a person is detected in the camera view. To make it feel more responsive, I shifted to an automatic system where the game continuously detects people and fires cats at regular intervals. They are scored for the amount of people they hit. The game now reacts to movement in the environment rather than relying entirely on the player’s timing.
-
-## Machine Learning Model and Technical Details
-
-
-
-Hosting on GitHub Pages allowed for quick iteration and easy testing directly on mobile devices, which was important for debugging camera permissions, orientation, and rendering issues across different phones.
+Originally, the throwing was fully manual, the player taps a button when a person is detected in the camera view. I had a set number of cats you could throw and this would give you a score once all cats had been thrown. Overall the whole experience is lacking. To make it feel more responsive, I want to shift to an automatic system where the game continuously detects people and fires cats at regular intervals. 
 
 ## Iteration and Debugging
 
@@ -48,19 +42,15 @@ Should the same person be hit multiple times?
 
 Could I introduce a cooldown so the game feels more balanced?
 
-I implemented the timer and end screen, but the game didn’t initially reset properly, you had to refresh the page to play again. Later, I added a reset button to restart the session.
-
-
-
-While the game worked, it initially felt more interactive than responsive. I wanted the system itself to react more dynamically to the player’s environment. In my next iteration, I introduced a timer, 30 seconds per game, and changed the mechanics so that cats automatically fired at detected people. The goal was to hit as many people as possible within the time limit.
+After I got the cats to continue to fire. In my next iteration, I introduced a timer, 30 seconds per game, Now the goal was to hit as many people as possible within the time limit. This helped create an actual game loop that made more sense. 
 
 While I referred to TensorFlow earlier, it’s more accurate to say that I’m using TensorFlow.js, a JavaScript library that allows pre trained machine learning models to run directly in the browser. This means all processing happens locally on the device, rather than in the cloud. Keeping everything local was essential to help avoid latency/lag.
 
-For person detection, I initially used MoveNet, a pose estimation model designed for real time. MoveNet can allow up to 17 keypoints per person (such as nose, eyes, shoulders, elbows, etc.). I experimented with both MoveNet and BlazePose. BlazePose is meant to be more accurate for detection with more loading invloved. When trying BlazePose I couldn't get it working correctly. And moved back to MoveNet
+For person detection, I initially used MoveNet, a pose estimation model designed for real time. MoveNet can allow up to 17 keypoints per person (such as nose, eyes, shoulders, elbows, etc.). I experimented with both MoveNet and BlazePose. BlazePose is meant to be more accurate for detection with more loading involved. When trying BlazePose I couldn't get it working correctly. And moved back to MoveNet
 
-I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load.
+The game detects people, shoots cats and has a timer. The issues are: Timer starts automatically as soon as you accept to use the camera. The detection is still off (sits to the side of people). And you can't play the game again without refreshing the browser and accepting camera permission. 
 
-At one point, I tried to add a countdown before the game began. This simple addition broke the detection entirely — it stopped recognising people until I reverted to an earlier script. After experimenting with the order of functions, video feed handling, and initialisation timing, I returned to my original detection method.
+I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load. This made the the player have control. I found that this helped, but I really needed a count down. So I have added a 3,2,1,GO countdown. I have tried again to get the detection to be more accurate. 
 
 Here’s an example of the working code using keypoints:
 
@@ -70,12 +60,10 @@ if (keypoints.length > 0) {
   const centerY = keypoints.reduce((a, b) => a + b.y, 0) / keypoints.length;
 }
 
-
 When I tried to refine it further by isolating only upper body points for better accuracy, the detection broke again:
 
 const upperBodyNames = ["nose", "left_eye", "right_eye", "left_shoulder", "right_shoulder"];
 const upperBody = keypoints.filter(k => upperBodyNames.includes(k.name));
-
 
 Despite multiple attempts, this version never worked consistently, so I reverted once again.
 
@@ -85,8 +73,8 @@ Reflection
 
 The final product functions and demonstrates the concept of a responsive technology project. The game detects people through the camera feed and reacts by launching virtual cats at them. Players can start a game, interact through movement in front of the camera, and receive feedback via the scoring system and sound.
 
-The technical side ended up being more complex than expected — especially balancing detection performance with engaging gameplay. The choice to use TensorFlow.js and MoveNet allowed for real-time, on-device processing without the need for a server connection, keeping latency low and maintaining responsiveness. However, this also introduced limitations in detection reliability and the complexity of interactions.
+The technical side ended up being more complex than expected, especially balancing detection performance with engaging gameplay. The choice to use TensorFlow.js and MoveNet allowed for real-time, on device processing without the need for a server connection, keeping latency low and maintaining responsiveness. However, this also introduced limitations in detection reliability.
 
-In terms of design, the project sits between interactivity and responsiveness: the player doesn’t control the camera directly, but the system itself responds to live environmental input. The final version succeeds in demonstrating a responsive technology prototype — one that interprets live visual data and reacts playfully to the real world.
+In terms of design, the project is responsive: the player doesn’t control the camera directly, but the system itself responds to live environmental input. The final version succeeds in demonstrating a responsive technology prototype, one that interprets live visual data and reacts playfully to the real world.
 
 In a future version, I’d like to improve detection accuracy, refine the responsiveness, and experiment with more dynamic cat behaviour to enhance replayability and challenge. Even with its limitations, this project successfully showcases a working prototype of a context-aware, camera-based system that blends humour, interaction, and real-time technology.
