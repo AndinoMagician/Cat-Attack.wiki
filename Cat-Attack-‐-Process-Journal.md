@@ -8,6 +8,7 @@ From the outset, I knew I wanted to create a small, responsive game that made us
 
 Several popular games already use AR in creative ways. Pokémon Go, for example, combines AR, GPS, and real-world exploration. When players open the app, the camera feed becomes the backdrop, and digital Pokémon appear within that space. Players can then “throw” Poké Balls at them to try and catch them.
 
+![Pokemon](https://github.com/user-attachments/assets/a88e3220-cf61-4203-a5ca-f52b8c0ccc7c)
 
 Another example is Monster Hunter Now, which similarly uses the camera to project monsters into real-world environments so players can battle them through the screen. While these games rely heavily on AR placement and tracking, others use the camera differently. Active Arcade, for instance, uses body tracking rather than object placement. The camera monitors the player’s movements, allowing them to interact with on-screen elements by physically moving in front of it. This approach is reminiscent of the Xbox Kinect system, which tracked full-body motion for gameplay.
 
