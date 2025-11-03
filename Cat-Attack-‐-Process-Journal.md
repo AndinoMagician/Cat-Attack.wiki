@@ -32,27 +32,13 @@ The game is responsive in that it processes live image data from the phone’s c
 
 Originally, the throwing was fully manual, the player taps a button when a person is detected in the camera view. To make it feel more responsive, I shifted to an automatic system where the game continuously detects people and fires cats at regular intervals. They are scored for the amount of people they hit. The game now reacts to movement in the environment rather than relying entirely on the player’s timing.
 
-Machine Learning Model and Technical Details
+## Machine Learning Model and Technical Details
 
-While I referred to TensorFlow earlier, it’s more accurate to say that I’m using TensorFlow.js — a JavaScript library that allows pre-trained machine learning models to run directly in the browser. This means all processing happens locally on the device, rather than in the cloud. Keeping everything client-side was essential to avoid latency, which would otherwise make the game feel delayed or disconnected from the player’s actions.
 
-For person detection, I initially used MoveNet, a lightweight pose estimation model designed for real time. MoveNet can detect up to six people simultaneously and outputs 17 keypoints per person (such as nose, eyes, shoulders, elbows, etc.). I experimented with both MoveNet Lightning and MoveNet Thunder — Lightning provides faster results but slightly less accuracy, while Thunder gives smoother detection at the cost of frame rate.
-
-Later, I tried BlazePose, another pose estimation model known for its stability and full-body tracking accuracy. However, BlazePose was noticeably slower in the browser, and sometimes failed to initialise depending on the user’s device and lighting conditions. I also explored Coco SSD and BodyPix, which detect full-body silhouettes rather than joints, but these added extra lag and inconsistent bounding boxes when multiple people appeared.
-
-Ultimately, I stayed with MoveNet because it offered the best balance between detection accuracy and speed. Since the model runs directly on the phone using WebGL acceleration, latency is minimal — typically under 100ms on mid-to-high-end devices. That responsiveness is critical for maintaining the illusion of “real-time” interaction between the physical and virtual elements.
-
-The game’s code continuously reads frames from the live video stream, processes them through the model to find keypoints, and uses the averaged positions to determine the target location for each thrown cat. Because all of this happens in-browser, the entire feedback loop — from detection to action — stays local and immediate.
-
-GitHub Repository:
-[https://github.com/your-username/cat-attack](https://github.com/AndinoMagician/Cat-Attack/wiki/Cat-Attack-%E2%80%90-Process-Journal/_edit#)
- (replace with your live link)
 
 Hosting on GitHub Pages allowed for quick iteration and easy testing directly on mobile devices, which was important for debugging camera permissions, orientation, and rendering issues across different phones.
 
-Iteration and Debugging
-
-While the game worked, it initially felt more interactive than responsive. I wanted the system itself to react more dynamically to the player’s environment. In my next iteration, I introduced a timer — 30 seconds per game — and changed the mechanics so that cats automatically fired at detected people. The goal was to hit as many people as possible within the time limit.
+## Iteration and Debugging
 
 This change raised several design questions:
 
@@ -62,9 +48,17 @@ Should the same person be hit multiple times?
 
 Could I introduce a cooldown so the game feels more balanced?
 
-I implemented the timer and end screen, but the game didn’t initially reset properly — you had to refresh the page to play again. Later, I added a reset button to restart the session.
+I implemented the timer and end screen, but the game didn’t initially reset properly, you had to refresh the page to play again. Later, I added a reset button to restart the session.
 
-I tested different detection models, switching from MoveNet to BlazePose, which was meant to be more stable and accurate. However, there was little improvement. I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load.
+
+
+While the game worked, it initially felt more interactive than responsive. I wanted the system itself to react more dynamically to the player’s environment. In my next iteration, I introduced a timer, 30 seconds per game, and changed the mechanics so that cats automatically fired at detected people. The goal was to hit as many people as possible within the time limit.
+
+While I referred to TensorFlow earlier, it’s more accurate to say that I’m using TensorFlow.js, a JavaScript library that allows pre trained machine learning models to run directly in the browser. This means all processing happens locally on the device, rather than in the cloud. Keeping everything local was essential to help avoid latency/lag.
+
+For person detection, I initially used MoveNet, a pose estimation model designed for real time. MoveNet can allow up to 17 keypoints per person (such as nose, eyes, shoulders, elbows, etc.). I experimented with both MoveNet and BlazePose. BlazePose is meant to be more accurate for detection with more loading invloved. When trying BlazePose I couldn't get it working correctly. And moved back to MoveNet
+
+I added a “Start” button so the timer only began when pressed, preventing the game from starting automatically on page load.
 
 At one point, I tried to add a countdown before the game began. This simple addition broke the detection entirely — it stopped recognising people until I reverted to an earlier script. After experimenting with the order of functions, video feed handling, and initialisation timing, I returned to my original detection method.
 
@@ -77,7 +71,7 @@ if (keypoints.length > 0) {
 }
 
 
-When I tried to refine it further by isolating only upper-body points for better accuracy, the detection broke again:
+When I tried to refine it further by isolating only upper body points for better accuracy, the detection broke again:
 
 const upperBodyNames = ["nose", "left_eye", "right_eye", "left_shoulder", "right_shoulder"];
 const upperBody = keypoints.filter(k => upperBodyNames.includes(k.name));
