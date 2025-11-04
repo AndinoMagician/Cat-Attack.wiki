@@ -93,69 +93,10 @@ I added sound effects, a proper reset button, and replaced the placeholder squar
 ## Detection
 While detection has been an issue from the start I finally have something close to what I want. The detection box now tracks around the head. To make this work better I have offset the box, added some smoothing to reduce the jerkiness of the box and rounded the corners for visual clarity. 
 
-My dectection code now looks like this: 
+My detection code now looks like this: 
 
-  if (!detector) return requestAnimationFrame(detectLoop);
+<img width="457" height="600" alt="DetectionCode" src="https://github.com/user-attachments/assets/bcc852b4-6d74-49b8-a183-b70cd4d42ca3" />
 
-  const poses = await detector.estimatePoses(video);
-  ctx.clearRect(0, 0, overlay.width, overlay.height);
-  overlay.width = video.videoWidth;
-  overlay.height = video.videoHeight;
-
-  if (poses.length > 0) {
-    for (let pose of poses) {
-      let keypoints = pose.keypoints.filter(k => k.score > 0.5);
-      if (keypoints.length === 0) continue;
-
-      // Focus on upper body keypoints only
-      const upperBodyParts = [
-        'nose', 'left_eye', 'right_eye', 
-        'left_ear', 'right_ear', 
-        'left_shoulder', 'right_shoulder', 
-        'left_elbow', 'right_elbow'
-      ];
-      const upperBody = keypoints.filter(k => upperBodyParts.includes(k.name));
-      if (upperBody.length === 0) continue;
-
-      let centerX = upperBody.reduce((a, b) => a + b.x, 0) / upperBody.length;
-      let centerY = upperBody.reduce((a, b) => a + b.y, 0) / upperBody.length;
-
-      // Smooth movement (exponential moving average)
-      smoothX = smoothX + (centerX - smoothX) * smoothingFactor;
-      smoothY = smoothY + (centerY - smoothY) * smoothingFactor;
-
-      smoothY -= 20;
-
-      // Draw rounded rectangle
-      const size = 100;
-      const radius = 15;
-      const x = smoothX - size / 2;
-      const y = smoothY - size / 2;
-
-      ctx.strokeStyle = "red";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      if (ctx.roundRect) {
-        ctx.roundRect(x, y, size, size, radius);
-      } else {
-        // Fallback for browsers that don’t support roundRect
-        drawRoundedRect(ctx, x, y, size, size, radius);
-      }
-      ctx.stroke();
-
-      if (gameRunning) {
-        const now = Date.now();
-        if (now - lastShotTime > cooldown) {
-          shootCat(smoothX, smoothY - 100);
-          lastShotTime = now;
-        }
-      }
-    }
-  }
-
-  updateProjectiles();
-  requestAnimationFrame(detectLoop);
-}
   
 ## Reflection
 
