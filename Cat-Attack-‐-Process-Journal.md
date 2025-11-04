@@ -93,8 +93,9 @@ I added sound effects, a proper reset button, and replaced the placeholder squar
 ## Detection
 While detection has been an issue from the start I finally have something close to what I want. The detection box now tracks around the head. To make this work better I have offset the box, added some smoothing to reduce the jerkiness of the box and rounded the corners for visual clarity. 
 
-<img width="644" height="1400" alt="CatAttackOldDetection" src="https://github.com/user-attachments/assets/4c4a50eb-7867-4eee-8c0c-a457a4fc7ece" />
-<img width="644" height="1400" alt="CatAttackNewDetection" src="https://github.com/user-attachments/assets/0b16eae9-a54d-4feb-87b9-89d09b95f02a" />
+<img width="276" height="600" alt="CatAttackOldDetection" src="https://github.com/user-attachments/assets/0f400016-9a4e-4309-ab73-92dc585e8538" />
+<img width="276" height="600" alt="CatAttackNewDetection" src="https://github.com/user-attachments/assets/6a41fca2-216d-413c-8ecf-b6fb4b25935c" />
+
 
 
 My detection code now looks like this: 
