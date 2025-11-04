@@ -112,3 +112,9 @@ The technical side turned out to be more complex than expected, especially balan
 In terms of design, the project is responsive, the player doesn’t directly control the camera, but the system itself responds dynamically to live environmental input. The final version succeeds as a responsive technology prototype, one that interprets live visual data and reacts playfully to the real world.
 
 In a future version, I’d like to improve detection accuracy, refine responsiveness, and experiment with more dynamic cat behaviour to enhance replayability and challenge. Even with its limitations, this project successfully showcases a working prototype of a context-aware, camera-based system that blends humour, interaction, and real-time technology.
+
+
+
+I acknowledge the use of ChactGPT in this assessment.   
+The resulting output was used or changed in the following ways: Help with code for making the browser app. To check spelling, grammar and flow in the journal.
+I confirm that the extent of the use of AI in this assessment is limited to the conditions specified above.
