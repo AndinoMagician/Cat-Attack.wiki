@@ -113,8 +113,9 @@ In terms of design, the project is responsive, the player doesn’t directly con
 
 In a future version, I’d like to improve detection accuracy, refine responsiveness, and experiment with more dynamic cat behaviour to enhance replayability and challenge. Even with its limitations, this project successfully showcases a working prototype of a context-aware, camera-based system that blends humour, interaction, and real-time technology.
 
+Please try Cat Attack on your phone to test out. 
+https://andinomagician.github.io/Cat-Attack/
 
-
-I acknowledge the use of ChactGPT in this assessment.   
+I acknowledge the use of ChatGPT in this assessment.   
 The resulting output was used or changed in the following ways: Help with code for making the browser app. To check spelling, grammar and flow in the journal.
 I confirm that the extent of the use of AI in this assessment is limited to the conditions specified above.
